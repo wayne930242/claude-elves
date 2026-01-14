@@ -1,0 +1,49 @@
+# Binaries
+/claude-elves
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Dependency directories
+/vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Credentials
+.credentials.json
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+
+# Data
+/data/
+/uploads/
+
+# Build
+/dist/
+/build/

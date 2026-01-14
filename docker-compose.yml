@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  claude-elves:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Authentication (choose one)
+      - AUTH_MODE=${AUTH_MODE:-oauth}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+
+      # Claude settings
+      - CLAUDE_WORKSPACE=/workspace
+      - CLAUDE_MODEL=${CLAUDE_MODEL:-}
+      - DANGEROUS_MODE=${DANGEROUS_MODE:-false}
+
+      # Features
+      - ENABLE_SSE=true
+      - ENABLE_WEBHOOK=true
+      - ENABLE_MCP=true
+
+      # Response handler
+      - RESPONSE_HANDLER=${RESPONSE_HANDLER:-default}
+
+      # Hooks
+      - HOOKS_CONFIG_PATH=${HOOKS_CONFIG_PATH:-}
+
+      # Timeouts
+      - CLAUDE_TIMEOUT=${CLAUDE_TIMEOUT:-10m}
+      - SSE_HEARTBEAT=${SSE_HEARTBEAT:-30s}
+    volumes:
+      # Workspace for Claude to work in
+      - ${WORKSPACE_PATH:-./workspace}:/workspace
+
+      # OAuth credentials (persistent)
+      - claude-config:/home/claude/.claude
+
+      # Custom hooks (optional)
+      - ${HOOKS_PATH:-./examples/hooks}:/app/hooks:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  claude-config:
+    name: claude-elves-config
